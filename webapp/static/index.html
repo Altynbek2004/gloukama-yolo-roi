@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OcuExplain AI: Глаукоманы диагностикалауға арналған түсіндірілетін ЖИ жүйесі</title>
+  <meta name="description" content="Explainable AI Glaucoma Clinical Decision Support System with Grad-CAM++, LIME, and SHAP">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👁️</text></svg>">
+</head>
+<body>
+
+  <!-- App Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-group">
+        <div class="logo-icon">👁️</div>
+        <div class="logo-text">
+          <h1>OcuExplain AI</h1>
+          <span>Түсіндірілетін ЖИ (XAI) Клиникалық Шешім Қолдау Жүйесі</span>
+        </div>
+      </div>
+
+      <div class="nav-badges">
+        <div class="badge-pill">
+          <div class="badge-pulse"></div>
+          <span>Apple Silicon (MPS) GPU белсенді</span>
+        </div>
+        <div class="nav-tabs">
+          <button id="tab-clinical" class="tab-btn active" onclick="switchView('clinical')">Диагностика</button>
+          <button id="tab-survey" class="tab-btn" onclick="switchView('survey')">Дәрігер Сауалнамасы</button>
+          <a href="/static/presentation.html" class="tab-btn" style="text-decoration: none; color: #38bdf8;" target="_blank">📊 Презентация</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- CLINICAL DIAGNOSTIC VIEW -->
+    <div id="view-clinical" class="grid-main">
+      
+      <!-- Left Column: Input and Configuration -->
+      <section class="card">
+        <div class="card-title">
+          <div class="card-title-icon">
+            <span>📷</span>
+            <span>Фундус суретін енгізу</span>
+          </div>
+          <span style="font-size: 0.75rem; color: var(--accent-cyan);">1-Қадам</span>
+        </div>
+
+        <!-- Drag & Drop Upload Zone -->
+        <div id="upload-zone" class="upload-dropzone">
+          <input type="file" id="file-input" accept="image/*" style="display: none;">
+          <div class="upload-icon">📤</div>
+          <div class="upload-text">Суретті осында тастаңыз</div>
+          <div class="upload-subtext">немесе файлды таңдау үшін басыңыз (PNG, JPG, TIFF)</div>
+        </div>
+
+        <!-- Quick Benchmark Sample Picker -->
+        <div style="margin-top: 1.25rem;">
+          <label class="form-label">Дайын бенчмарк үлгілерінен таңдау:</label>
+          <div id="samples-container" class="samples-grid">
+            <!-- Sample chips populated dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Model Selection -->
+        <div class="form-group">
+          <label class="form-label" for="model-select">ЖИ Архитектурасы (Model):</label>
+          <select id="model-select" class="form-select">
+            <option value="resnet50" selected>Multi-Scale Ensemble: ResNet-50 + YOLOv8s ROI + ConvNeXt (Ext AUC 0.901)</option>
+            <option value="efficientnet_b0">EfficientNet-B0 + YOLOv8s ROI Multi-Scale (LIME/SHAP)</option>
+          </select>
+        </div>
+
+        <!-- Predict Button -->
+        <button id="btn-predict" class="btn-primary" onclick="runAnalysis()">
+          <span>⚡</span>
+          <span>Диагностика мен XAI карталарын жасау</span>
+        </button>
+      </section>
+
+      <!-- Right Column: Diagnostic Dashboard & Heatmaps -->
+      <section class="card">
+        
+        <!-- Print Header (only visible on print) -->
+        <div class="print-header">
+          <h2>ОФТАЛЬМОЛОГИЯЛЫҚ КЛИНИКАЛЫҚ ДИАГНОСТИКАЛЫҚ ҚОРЫТЫНДЫ</h2>
+          <p>Жүйе: OcuExplain AI v1.0 | Негізі: Түсіндірілетін Терең Оқыту (XAI)</p>
+          <p>Күні: <span id="print-date"></span></p>
+        </div>
+
+        <div class="diag-header">
+          <div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">ЖИ ДИАГНОСТИКАЛЫҚ ШЕШІМІ:</div>
+            <div id="diag-title" style="font-size: 1.5rem; font-weight: 800; margin-top: 2px;">
+              Суретті таңдаңыз немесе жүктеңіз
+            </div>
+          </div>
+          <div id="diag-badge" class="diag-status-badge status-safe" style="display: none;">
+            НОРМА
+          </div>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="diag-stats-bar">
+          <div class="stat-box">
+            <div class="stat-label">Глаукома Ықтималдығы</div>
+            <div id="stat-prob" class="stat-value" style="color: var(--accent-cyan);">-- %</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Шектік мән (Threshold)</div>
+            <div id="stat-thr" class="stat-value">--</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Қауіп деңгейі</div>
+            <div id="stat-risk" class="stat-value" style="font-size: 0.95rem;">--</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Сенімділік (Confidence)</div>
+            <div id="stat-conf" class="stat-value" style="color: var(--accent-emerald);">-- %</div>
+          </div>
+        </div>
+
+        <!-- Risk Meter Track -->
+        <div class="risk-meter-container">
+          <div class="risk-meter-labels">
+            <span>Қалыпты (0%)</span>
+            <span id="risk-meter-label">Қауіп деңгейі шкаласы</span>
+            <span>Глаукома (100%)</span>
+          </div>
+          <div class="risk-meter-track">
+            <div id="risk-fill" class="risk-meter-fill" style="width: 0%; background: var(--accent-cyan);"></div>
+          </div>
+        </div>
+
+        <!-- Multi-XAI Visual Comparison Grid -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+          <h3 style="font-size: 1rem; font-weight: 700;">Түсіндірілетін ЖИ (XAI) Зейін Карталары:</h3>
+          <span style="font-size: 0.75rem; color: var(--text-dim);">Оптикалық диск пен чашканы салыстыру</span>
+        </div>
+
+        <div class="xai-grid">
+          
+          <!-- 1. Original Fundus + Optic Disc ROI Localization -->
+          <div class="xai-card">
+            <div class="xai-card-header">
+              <span class="xai-card-title">1. Диск локализациясы (ROI)</span>
+              <span id="badge-roi-detector" class="xai-badge badge-orig">YOLOv8s + vCDR</span>
+            </div>
+            <div class="xai-preview">
+              <img id="img-original" src="/static/samples/REFUGE1_glaucoma.png" alt="Fundus">
+            </div>
+            <div id="desc-roi-detector" class="xai-card-desc">YOLOv8s арқылы диск пен экскавацияны табу және vCDR есептеу.</div>
+          </div>
+
+          <!-- 2. Optic Disc Zoom (ROI Crop) -->
+          <div class="xai-card">
+            <div class="xai-card-header">
+              <span class="xai-card-title">2. Көру жүйкесі дискісі (Зум)</span>
+              <span class="xai-badge" style="background: rgba(239, 68, 68, 0.18); color: #f87171;">Zoom 224×224</span>
+            </div>
+            <div class="xai-preview">
+              <img id="img-roi" src="" alt="Optic Disc Zoom" style="display: none;">
+              <div id="ph-roi" style="color: var(--text-dim); display: flex; align-items: center; justify-content: center; height: 100%; font-size: 0.8rem;">Талдау күтілуде...</div>
+            </div>
+            <div class="xai-card-desc">Қиып алынған және үлкейтілген көру жүйкесінің дискісі мен экскавация (чашка) аймағы.</div>
+          </div>
+
+          <!-- 3. Grad-CAM++ -->
+          <div class="xai-card">
+            <div class="xai-card-header">
+              <span class="xai-card-title">3. Grad-CAM++</span>
+              <span class="xai-badge badge-gradcampp">Градиенттік</span>
+            </div>
+            <div class="xai-preview">
+              <img id="img-gradcampp" src="" alt="Grad-CAM++" style="display: none;">
+              <div id="ph-gradcampp" style="color: var(--text-dim); display: flex; align-items: center; justify-content: center; height: 100%; font-size: 0.8rem;">Талдау күтілуде...</div>
+            </div>
+            <div class="xai-card-desc">Екінші ретті градиенттер; оптикалық дискіні 10.1 есе анық локализациялайды.</div>
+          </div>
+
+          <!-- 4. LIME -->
+          <div class="xai-card">
+            <div class="xai-card-header">
+              <span class="xai-card-title">4. LIME</span>
+              <span class="xai-badge badge-lime">Суперпиксельдік</span>
+            </div>
+            <div class="xai-preview">
+              <img id="img-lime" src="" alt="LIME" style="display: none;">
+              <div id="ph-lime" style="color: var(--text-dim); display: flex; align-items: center; justify-content: center; height: 100%; font-size: 0.8rem;">Талдау күтілуде...</div>
+            </div>
+            <div class="xai-card-desc">Сегменттік пертурбация: модельдің глаукома деп шешуіне түрткі болған нақты аймақтар.</div>
+          </div>
+
+          <!-- 5. SHAP -->
+          <div class="xai-card">
+            <div class="xai-card-header">
+              <span class="xai-card-title">5. SHAP</span>
+              <span class="xai-badge badge-shap">Шапли бағамы</span>
+            </div>
+            <div class="xai-preview">
+              <img id="img-shap" src="" alt="SHAP" style="display: none;">
+              <div id="ph-shap" style="color: var(--text-dim); display: flex; align-items: center; justify-content: center; height: 100%; font-size: 0.8rem;">Талдау күтілуде...</div>
+            </div>
+            <div class="xai-card-desc">Expected Gradients арқылы әрбір пикселдің шешімге қосқан маржиналдық үлесі.</div>
+          </div>
+
+          <!-- 6. Grad-CAM (Baseline comparison) -->
+          <div class="xai-card">
+            <div class="xai-card-header">
+              <span class="xai-card-title">6. Grad-CAM (Базалық)</span>
+              <span class="xai-badge badge-orig">1-ретті градиент</span>
+            </div>
+            <div class="xai-preview">
+              <img id="img-gradcam" src="" alt="Grad-CAM" style="display: none;">
+              <div id="ph-gradcam" style="color: var(--text-dim); display: flex; align-items: center; justify-content: center; height: 100%; font-size: 0.8rem;">Талдау күтілуде...</div>
+            </div>
+            <div class="xai-card-desc">Классикалық соңғы қабат активация картасы (Grad-CAM++ әдісімен салыстыру үшін).</div>
+          </div>
+
+        </div>
+
+        <!-- Controls & Print Export Bar -->
+        <div class="controls-bar">
+          <div class="slider-group">
+            <span>Мөлдірлік:</span>
+            <input type="range" id="opacity-slider" min="0" max="100" value="45" oninput="updateOpacity(this.value)">
+            <span id="opacity-val">45%</span>
+          </div>
+
+          <button class="btn-secondary" onclick="printReport()">
+            <span>🖨️</span>
+            <span>Клиникалық есепті басып шығару (PDF)</span>
+          </button>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- DOCTOR SURVEY VIEW (PHASE 6 HUMAN-IN-THE-LOOP) -->
+    <div id="view-survey" class="survey-card" style="display: none;">
+      <section class="card">
+        <div class="card-title">
+          <div class="card-title-icon">
+            <span>👨‍⚕️</span>
+            <span>Офтальмолог-дәрігерлерге арналған XAI бағалау сауалнамасы</span>
+          </div>
+          <span style="font-size: 0.75rem; color: var(--accent-amber);">Human-in-the-Loop</span>
+        </div>
+
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+          Бұл сауалнама түсіндірілетін жасанды интеллект (XAI) карталарының клиникалық сенімділігі мен пайдалылығын 
+          практикалық дәрігерлер тұрғысынан бағалауға арналған. Бағалау <b>CLAIM 2024</b> проспективті зерттеу хаттамасына сәйкес Likert 1–5 шкаласы бойынша жүргізіледі
+          <span style="display: block; margin-top: 4px; font-size: 0.78rem; color: var(--text-dim);">Ескерту: бастапқы статистикадағы 10 жазба — жүйені интеграциялық тестілеуге арналған демонстрациялық/mock үлгілер.</span>
+        </p>
+
+        <form id="survey-form" onsubmit="submitDoctorSurvey(event)">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+            <div>
+              <label class="form-label" for="doc-name">Дәрігердің аты-жөні немесе ID (Қосымша):</label>
+              <input type="text" id="doc-name" class="form-select" placeholder="Мысалы: Дәрігер Оспанов А.">
+            </div>
+            <div>
+              <label class="form-label" for="doc-exp">Жұмыс өтілі (жыл):</label>
+              <input type="number" id="doc-exp" class="form-select" value="7" min="1" max="50">
+            </div>
+          </div>
+
+          <div style="margin-bottom: 1rem; font-weight: 700; font-size: 0.9rem;">
+            Қазіргі жағдай бойынша XAI әдістерінің клиникалық сенімділігін бағалаңыз (1 - өте төмен, 5 - өте жоғары):
+          </div>
+
+          <!-- Grad-CAM rating -->
+          <div class="survey-rating-row">
+            <div>
+              <div style="font-weight: 700;">Grad-CAM</div>
+              <div style="font-size: 0.75rem; color: var(--text-dim);">Базалық соңғы қабат градиенттік картасы</div>
+            </div>
+            <div class="rating-stars" data-method="gradcam">
+              <button type="button" class="star-btn" onclick="rate('gradcam', 1)">1</button>
+              <button type="button" class="star-btn" onclick="rate('gradcam', 2)">2</button>
+              <button type="button" class="star-btn active" onclick="rate('gradcam', 3)">3</button>
+              <button type="button" class="star-btn" onclick="rate('gradcam', 4)">4</button>
+              <button type="button" class="star-btn" onclick="rate('gradcam', 5)">5</button>
+            </div>
+          </div>
+
+          <!-- Grad-CAM++ rating -->
+          <div class="survey-rating-row">
+            <div>
+              <div style="font-weight: 700; color: #60a5fa;">Grad-CAM++</div>
+              <div style="font-size: 0.75rem; color: var(--text-dim);">Екінші ретті градиентпен дискіге фокустау</div>
+            </div>
+            <div class="rating-stars" data-method="gradcampp">
+              <button type="button" class="star-btn" onclick="rate('gradcampp', 1)">1</button>
+              <button type="button" class="star-btn" onclick="rate('gradcampp', 2)">2</button>
+              <button type="button" class="star-btn" onclick="rate('gradcampp', 3)">3</button>
+              <button type="button" class="star-btn" onclick="rate('gradcampp', 4)">4</button>
+              <button type="button" class="star-btn active" onclick="rate('gradcampp', 5)">5</button>
+            </div>
+          </div>
+
+          <!-- LIME rating -->
+          <div class="survey-rating-row">
+            <div>
+              <div style="font-weight: 700; color: #34d399;">LIME</div>
+              <div style="font-size: 0.75rem; color: var(--text-dim);">Суперпиксель бойынша бөлінген шешім аймағы</div>
+            </div>
+            <div class="rating-stars" data-method="lime">
+              <button type="button" class="star-btn" onclick="rate('lime', 1)">1</button>
+              <button type="button" class="star-btn" onclick="rate('lime', 2)">2</button>
+              <button type="button" class="star-btn" onclick="rate('lime', 3)">3</button>
+              <button type="button" class="star-btn active" onclick="rate('lime', 4)">4</button>
+              <button type="button" class="star-btn" onclick="rate('lime', 5)">5</button>
+            </div>
+          </div>
+
+          <!-- SHAP rating -->
+          <div class="survey-rating-row">
+            <div>
+              <div style="font-weight: 700; color: #fbbf24;">SHAP</div>
+              <div style="font-size: 0.75rem; color: var(--text-dim);">Аксиомалық Шапли атрибуциясы</div>
+            </div>
+            <div class="rating-stars" data-method="shap">
+              <button type="button" class="star-btn" onclick="rate('shap', 1)">1</button>
+              <button type="button" class="star-btn" onclick="rate('shap', 2)">2</button>
+              <button type="button" class="star-btn" onclick="rate('shap', 3)">3</button>
+              <button type="button" class="star-btn active" onclick="rate('shap', 4)">4</button>
+              <button type="button" class="star-btn" onclick="rate('shap', 5)">5</button>
+            </div>
+          </div>
+
+          <!-- Best Choice -->
+          <div class="form-group" style="margin-top: 1.5rem;">
+            <label class="form-label" for="pref-method">Қай әдіс дәрігер ретінде шешім қабылдауда ең пайдалы болды?</label>
+            <select id="pref-method" class="form-select">
+              <option value="gradcampp" selected>Grad-CAM++ (Дискіге анық бағытталған)</option>
+              <option value="lime">LIME (Анатомиялық сегменттер анық)</option>
+              <option value="shap">SHAP (Тұрақты маржиналдық мәндер)</option>
+              <option value="gradcam">Grad-CAM (Жалпы көрініс)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="doc-comments">Клиникалық пікір немесе ескерту:</label>
+            <textarea id="doc-comments" class="form-select" rows="3" placeholder="Мысалы: Оптикалық диск пен чашканың шекарасы Grad-CAM++ арқылы нақты көрініп тұр..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="margin-top: 1.5rem;">
+            <span>💾</span>
+            <span>Дәрігерлік Бағалауды Сақтау</span>
+          </button>
+        </form>
+
+        <!-- Aggregated Survey Stats -->
+        <div id="survey-stats-box" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+          <div style="font-weight: 700; margin-bottom: 8px;">Ағымдағы жинақталған дәрігерлер статистикасы:</div>
+          <div id="stats-content" style="font-size: 0.85rem; color: var(--text-muted);">
+            Деректер жүктелуде...
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="/static/app.js?v=3"></script>
+</body>
+</html>

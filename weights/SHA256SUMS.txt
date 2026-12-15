@@ -1,0 +1,2 @@
+1920e7104f7d291e6d82a0f689213e671e8647c64e1bb9081e33906b737aa6a4  gloukama_yolo_roi_weights_v1.0.0.zip  (20 checkpoints/artifacts)
+afe8de196d330b147a6e85339741b3373bf3f33506ae8104968f4c39e8ee26af  weights/yolov8s_640_pretrained_best.pt

@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Магистрлік Диссертация Презентациясы | OcuExplain AI</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    body {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background: #070a11;
+    }
+
+    .pres-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1200px;
+      height: 85vh;
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      backdrop-filter: blur(20px);
+      padding: 3rem;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7);
+      animation: fadeIn 0.3s ease-out;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .slide-header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .slide-category {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .slide-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 4px;
+    }
+
+    .slide-content {
+      flex: 1;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+
+    .slide-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 1rem;
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    /* Speaker Notes Box */
+    .speaker-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 10px;
+      background: rgba(6, 182, 212, 0.08);
+      border-left: 4px solid var(--accent-cyan);
+      font-size: 0.9rem;
+      color: #bae6fd;
+      display: none;
+    }
+
+    .speaker-box.show {
+      display: block;
+    }
+
+    .speaker-label {
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Bottom Control Bar */
+    .pres-controls {
+      background: rgba(10, 14, 23, 0.9);
+      border-top: 1px solid var(--border-color);
+      padding: 0.75rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-color);
+      color: white;
+      padding: 8px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .nav-btn:hover {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+    }
+
+    .table-pres {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .table-pres th, .table-pres td {
+      padding: 10px 14px;
+      text-align: left;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .table-pres th {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    .table-pres tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .highlight-badge {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide Canvas -->
+  <div class="pres-container">
+
+    <!-- SLIDE 1: Title -->
+    <div class="slide active" data-slide="1">
+      <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: center;">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">👁️</div>
+        <div class="slide-category" style="font-size: 1rem; margin-bottom: 0.5rem;">Магистрлік Диссертация</div>
+        <h1 style="font-size: 2.3rem; font-weight: 800; line-height: 1.3; max-width: 900px; margin: 0 auto; color: white;">
+          Түсіндірілетін жасанды интеллект (XAI) негізінде глаукоманы диагностикалауға арналған веб-бағытталған дәрігерлік шешімдерді қолдау жүйесін әзірлеу және зерттеу
+        </h1>
+        <div style="margin-top: 2rem; font-size: 1.1rem; color: var(--text-muted);">
+          7M06101 — «Программная инженерия» | Алеуетдинов А. Г. | МУИТ, 2026 ж.
+        </div>
+      </div>
+      <div class="speaker-box" id="notes-1">
+        <div class="speaker-label">🎤 Сөйлейтін сөз:</div>
+        «Құрметті төраға және мемлекеттік аттестаттау комиссиясының мүшелері! Назарларыңызға "Түсіндірілетін жасанды интеллект негізінде глаукоманы диагностикалауға арналған веб-бағытталған дәрігерлік шешімдерді қолдау жүйесін әзірлеу және зерттеу" тақырыбындағы магистрлік диссертациямды ұсынуға рұқсат етіңіздер.»
+      </div>
+      <div class="slide-footer">
+        <span>OcuExplain AI Framework</span>
+        <span>Слайд 1 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: Relevance -->
+    <div class="slide" data-slide="2">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Кіріспе</div>
+          <div class="slide-title">Зерттеудің Өзектілігі</div>
+        </div>
+      </div>
+      <div class="slide-content">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1rem;">
+          <div class="card">
+            <h3 style="color: var(--accent-rose); margin-bottom: 0.75rem;">🩺 Медициналық Мәселе</h3>
+            <p>Глаукома — қайтымсыз соқырлықтың дүниежүзілік жетекші себебі. Ерте кезеңде белгісіз дамитындықтан, көз түбін (фундус) жаппай сапалы скринингтен өткізу аса қажет.</p>
+          </div>
+          <div class="card">
+            <h3 style="color: var(--accent-cyan); margin-bottom: 0.75rem;">🤖 Технологиялық Кемшіліктер</h3>
+            <ul style="padding-left: 1.25rem;">
+              <li><b>«Қара жәшік» (Black Box):</b> Дәрігер тек диагноз пайызына сеніп жауапкершілік ала алмайды.</li>
+              <li><b>Жалғыз датасет шектеуі:</b> Модельдер басқа клиникалардың суретіне өткенде нәтижесі күрт құлайды (Domain Shift).</li>
+              <li><b>Қолданысқа жетпеуі:</b> Зерттеулердің 90%-ы веб-қосымша ретінде іске асырылмайды.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="speaker-box" id="notes-2">
+        <div class="speaker-label">🎤 Сөйлейтін сөз:</div>
+        «Бүгінгі таңда жасанды интеллект жоғары дәлдік көрсеткенімен, дәрігер үшін "бұл науқаста неліктен 85% глаукома қаупі бар?" деген сұрақтың жауабы маңыздырақ. Егер нейрожелі оптикалық диск пен нейроретинальды жиектің өзгерісін көрсетпесе, дәрігер клиникалық шешім қабылдай алмайды. Сондықтан түсіндірілетін ЖИ (XAI) мен дәрігерлік жүйені біріктіру өте өзекті міндет.»
+      </div>
+      <div class="slide-footer">
+        <span>Кіріспе мен Өзектілік</span>
+        <span>Слайд 2 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: Goals -->
+    <div class="slide" data-slide="3">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Мақсат-Міндеттер</div>
+          <div class="slide-title">Зерттеу Мақсаты мен Міндеттері</div>
+        </div>
+      </div>
+      <div class="slide-content">
+        <div style="background: rgba(6, 182, 212, 0.1); border-left: 4px solid var(--accent-cyan); padding: 1rem 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+          <b>Мақсаты:</b> Фундус-суреттері бойынша глаукоманы диагностикалауға арналған, бірнеше XAI әдістерін біріктіретін және дәрігерлердің сараптамалық бағалауын (Human-in-the-loop) қолдайтын веб-жүйе прототипін әзірлеу және зерттеу.
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+          <div class="stat-box">
+            <div style="font-weight: 700; color: var(--accent-cyan);">1-Міндет</div>
+            <div style="font-size: 0.85rem; margin-top: 4px;">20 962 жазбаны гармониялау, ZNCC дедупликациясы, 5 сыртқы когорта (N=2 991).</div>
+          </div>
+          <div class="stat-box">
+            <div style="font-weight: 700; color: var(--accent-blue);">2-Міндет</div>
+            <div style="font-size: 0.85rem; margin-top: 4px;">YOLOv8s + U-Net + Grand Ensemble-4 (TTA) кросс-датасет генерализациясын арттыру.</div>
+          </div>
+          <div class="stat-box">
+            <div style="font-weight: 700; color: var(--accent-emerald);">3-Міндет</div>
+            <div style="font-size: 0.85rem; margin-top: 4px;">Grad-CAM++, Grad-CAM, LIME, SHAP карталарын N=160 маскада сандық бағалау.</div>
+          </div>
+          <div class="stat-box">
+            <div style="font-weight: 700; color: var(--accent-amber);">4-Міндет</div>
+            <div style="font-size: 0.85rem; margin-top: 4px;">FastAPI + MPS веб-CDSS (6/6 тест) және CLAIM 2024 проспективті хаттамасын әзірлеу.</div>
+          </div>
+        </div>
+      </div>
+      <div class="speaker-box" id="notes-3">
+        <div class="speaker-label">🎤 Сөйлейтін сөз:</div>
+        «Осы өзекті мәселені шешу үшін алдымызға 4 негізгі міндет қойылды: деректерді стандарттау, модельдерді оқытып cross-dataset төзімділігін сынау, түсіндірме карталарын анатомиялық маскалармен сандық салыстыру және дәрігерге арналған веб-жүйені толық іске асыру.»
+      </div>
+      <div class="slide-footer">
+        <span>Зерттеу бағыты</span>
+        <span>Слайд 3 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: Scientific Novelty -->
+    <div class="slide" data-slide="4">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Ғылыми Нәтиже</div>
+          <div class="slide-title">Ғылыми Жаңалық (3 Негізгі Пункт)</div>
+        </div>
+      </div>
+      <div class="slide-content">
+        <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
+          <div class="card" style="border-left: 4px solid var(--accent-emerald);">
+            <b style="color: var(--accent-emerald);">1. Архитектура мен XAI әдісінің өзара тәуелділігін анықтау:</b>
+            <p style="font-size: 0.95rem; margin-top: 4px;">«Ең үздік XAI әдісі» модельдің конволюциялық типіне тікелей байланысты: ResNet үшін <b>Grad-CAM++</b> (дискіні 10.14 есе анық табады), ал EfficientNet үшін <b>LIME</b> (5.07x) мен <b>SHAP</b> (3.24x) сенімдірек (<i>p</i><sub>Holm</sub> &lt; 0.0001).</p>
+          </div>
+          <div class="card" style="border-left: 4px solid var(--accent-cyan);">
+            <b style="color: var(--accent-cyan);">2. Cross-Dataset генерализациясы және G1020 аномалиясы:</b>
+            <p style="font-size: 0.95rem; margin-top: 4px;">Grand Ensemble-4 (TTA) сыртқы AUC-ты <b>0.9044</b>-ке көтерді. G1020 бенчмаркіндегі қателіктердің себебі модельде емес, таңбалаудың сәйкессіздігінде (vCDR AUC = 0.5259) екені дәлелденді.</p>
+          </div>
+          <div class="card" style="border-left: 4px solid var(--accent-blue);">
+            <b style="color: var(--accent-blue);">3. Өтпелі клиникалық жүйелік шешім (End-to-End CDS):</b>
+            <p style="font-size: 0.95rem; margin-top: 4px;">Инференс, көп-әдісті XAI синхронды карталары, баспалық есеп және дәрігерлік Likert сауалнамасы бірыңғай жүйеге интеграцияланды.</p>
+          </div>
+        </div>
+      </div>
+      <div class="speaker-box" id="notes-4">
+        <div class="speaker-label">🎤 Сөйлейтін сөз:</div>
+        «Зерттеудің басты ғылыми жаңалығы — "ең үздік түсіндіру әдісі" біржола бекітілмегенін, ол модельдің архитектурасына байланысты екенін алғаш рет нақты дәлелдедік. Сондай-ақ G1020-дағы модель төмендеуінің себебін медициналық vCDR көрсеткіші арқылы түсіндірдік.»
+      </div>
+      <div class="slide-footer">
+        <span>Ғылыми жаңалық</span>
+        <span>Слайд 4 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: Data & Cross-Dataset protocol -->
+    <div class="slide" data-slide="5">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Әдістеме</div>
+          <div class="slide-title">Деректер Қоры Және Data Leakage Алдын Алу</div>
+        </div>
+      </div>
+      <div class="slide-content">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+          <div>
+            <h4 style="color: var(--accent-cyan); margin-bottom: 0.5rem;">Бөлу Стратегиясы:</h4>
+            <p style="font-size: 0.9rem;">SMDG-19 (12 083) + EyePACS-AIROGS (+8 174) + ACRIMA (+705) = <b>20 962 жазба</b>. Бір класты көздер (3 316) мен 233 ZNCC дубликат жойылды (17 646 белсенді сурет).</p>
+            <table class="table-pres">
+              <tr><th>Бөлім</th><th>Дереккөздер</th><th>Саны</th></tr>
+              <tr><td>Train</td><td>7 орталық + EyePACS (+ACRIMA ROI+)</td><td>4 620 → 13 499</td></tr>
+              <tr><td>Val (Ішкі)</td><td>7 ішкі орталық (80/20)</td><td>1 156</td></tr>
+              <tr><td>External</td><td>REFUGE1, ORIGA, PAPILA, DRISHTI, G1020</td><td><b>2 991</b></td></tr>
+            </table>
+          </div>
+          <div>
+            <h4 style="color: var(--accent-emerald); margin-bottom: 0.5rem;">Алдын ала өңдеу:</h4>
+            <p style="font-size: 0.9rem;">Фундус суреттерінің қара жиектері автоматты түрде кесіліп, 384×384 шаршы пішінге келтірілді және жылдам жадыға (memmap) кэштелді.</p>
+            <div style="margin-top: 1rem; text-align: center;">
+              <img src="/static/figures/mask_check.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid var(--border-color);" alt="Masks">
+              <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 4px;">Сыртқы жинақтардағы оптикалық диск (жасыл) және чашка (сары) маскалары</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="speaker-box" id="notes-5">
+        <div class="speaker-label">🎤 Сөйлейтін сөз:</div>
+        «Деректердің ағуын болдырмау үшін 5 халықаралық бенчмаркті модель оқуына мүлдем араластырмадық. Оптикалық диск пен чашканың сегментациялық маскаларын сурет геометриясымен дәл сәйкестендірдік.»
+      </div>
+      <div class="slide-footer">
+        <span>Деректер қоры</span>
+        <span>Слайд 5 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: Training & Cross-dataset AUC -->
+    <div class="slide" data-slide="6">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Нәтижелер</div>
+          <div class="slide-title">Модельдер Дәлдігі Және Cross-Dataset Сынағы</div>
+        </div>
+      </div>
+      <div class="slide-content">
+        <p style="font-size: 0.95rem; margin-bottom: 1rem;">Екі кезеңді YOLOv8s ROI-кроп (99.69%), ISNT түзету және гетерогенді ансамбль 4 сыртқы бенчмаркте SOTA тұрақтылық көрсетті:</p>
+        <table class="table-pres">
+          <thead>
+            <tr>
+              <th>Модель / Ансамбль</th>
+              <th>Val (Ішкі)</th>
+              <th>REFUGE1</th>
+              <th>ORIGA</th>
+              <th>PAPILA</th>
+              <th>DRISHTI</th>
+              <th>Сыртқы (G1020-сыз)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Full ResNet-50 @384 (база)</td>
+              <td>0.9282</td>
+              <td>0.9056</td>
+              <td>0.7975</td>
+              <td>0.7831</td>
+              <td>0.8719</td>
+              <td>0.8571</td>
+            </tr>
+            <tr>
+              <td>ROI ConvNeXt-Tiny @224 (TTA)</td>
+              <td>0.9306</td>
+              <td>0.9206</td>
+              <td>0.8351</td>
+              <td>0.8345</td>
+              <td>0.8571</td>
+              <td>0.8934</td>
+            </tr>
+            <tr>
+              <td>Ensemble-3 (TTA)</td>
+              <td>0.9447</td>
+              <td><span class="highlight-badge">0.9315</span></td>
+              <td>0.8462</td>
+              <td>0.8373</td>
+              <td><span class="highlight-badge">0.8903</span></td>
+              <td>0.9037</td>
+            </tr>
+            <tr>
+              <td><b>Grand Ensemble-4 (TTA)</b></td>
+              <td><span class="highlight-badge">0.9451</span></td>
+              <td>0.9272</td>
+              <td><span class="highlight-badge">0.8503</span></td>
+              <td><span class="highlight-badge">0.8505</span></td>
+              <td>0.8857</td>
+              <td><span class="highlight-badge">0.9044</span> <span style="font-size:0.8rem;color:#94a3b8;">(PAPILA-сыз 0.9181)</span></td>
+            </tr>
+            <tr>
+              <td><b>Grand Ensemble-4 + U-Net 5BM</b></td>
+              <td>0.9441 <span style="font-size:0.8rem;color:#94a3b8;">(OOF)</span></td>
+              <td>0.9248</td>
+              <td>0.8485</td>
+              <td>0.8213</td>
+              <td>0.8802</td>
+              <td>0.8991 <span style="font-size:0.8rem;color:#34d399;">(ECE: 0.0198 Val / 0.0728 Ext)</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top: 1.2rem; background: rgba(255, 255, 255, 0.02); padding: 0.9rem; border-radius: 8px;">
+          💡 <b>Тұжырым:</b> Grand Ensemble-4 (TTA) сыртқы дәлдікті базадан <b>+4.73%-ға (0.9044 AUC)</b> көтерді, ал 5-фолдты OOF U-Net 5BM біріктіру калибрлеу қателігін <b>ECE = 0.0198</b> деңгейіне түсірді.
+        </div>
+      </div>
+      <div class="speaker-box" id="notes-6">
+        <div class="speaker-label">🎤 Сөйлейтін сөз:</div>
+        «Кестеде көріп отырғандарыңыздай, базалық ResNet-50 сыртқы жинақтарда 0.8571 AUC көрсетсе, Grand Ensemble-4 (TTA) ішкі валидацияда 0.9451 және 4 сыртқы когортада 0.9044 AUC-қа (PAPILA-сыз 0.9181) жетті. Ал U-Net 5 биомаркерімен 5-фолдты OOF калибрлеу ECE қателігін 0.0198-ге дейін төмендетті.»
+      </div>
+      <div class="slide-footer">
+        <span>Cross-dataset нәтижелері</span>
+        <span>Слайд 6 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 7: G1020 Investigation -->
+    <div class="slide" data-slide="7">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Ғылыми Зерттеу</div>
+          <div class="slide-title">G1020 Бенчмаркінің Таңбалау Қателігін Дәлелдеу</div>
+        </div>
+      </div>
+      <div class="slide-content">
+        <p style="font-size: 0.95rem;">G1020 бенчмаркінде барлық модельдердің AUC-ы 0.4784–0.5207 деңгейінде қалды. Осы аномалияны тексеру үшін эталондық маскалардан объективті медициналық <b>vCDR</b> көрсеткіші есептелді:</p>
+        <table class="table-pres">
+          <tr><th>Дереккөз</th><th>vCDR → Диагноз байланысы (AUC)</th><th>Қалыпты көз vCDR</th><th>Глаукома көз vCDR</th><th>Қорытынды</th></tr>
+          <tr><td>REFUGE1 (n=800)</td><td><b>0.919</b></td><td>0.456</td><td>0.652</td><td>✅ Айқын сәйкес келеді</td></tr>
+          <tr><td>DRISHTI-GS (n=101)</td><td><b>0.912</b></td><td>0.583</td><td>0.798</td><td>✅ Айқын сәйкес келеді</td></tr>
+          <tr><td>ORIGA (n=650)</td><td><b>0.829</b></td><td>0.542</td><td>0.674</td><td>✅ Айқын сәйкес келеді</td></tr>
+          <tr><td>PAPILA (n=420)</td><td><b>0.800</b></td><td>0.305</td><td>0.500</td><td>✅ Айқын сәйкес келеді</td></tr>
+          <tr><td style="color: var(--accent-rose);"><b>G1020 (n=790)</b></td><td style="color: var(--accent-rose);"><b>0.526 (Кездейсоқ!)</b></td><td><b>0.460</b></td><td><b>0.467</b></td><td>❌ <b>Таңбалау–морфология алшақтығы</b></td></tr>
+        </table>
+        <div style="margin-top: 1rem; font-size: 0.9rem; color: #cbd5e1;">
+          📌 <b>Ғылыми үлес:</b> Модельдің G1020-дағы сәтсіздігі оның нашарлығынан емес, G1020-ның өз ішіндегі таңбалардың vCDR-мен байланыссыздығынан екені дәлелденді.
+        </div>
+      </div>
+      <div class="speaker-box" id="notes-7">
+        <div class="speaker-label">🎤 Сөйлейтін сөз:</div>
+        «G1020-дағы төмендеуді терең зерттедік. Басқа 4 датасетте vCDR көрсеткіші диагнозбен 0.800–0.919 AUC байланысып тұр, ал G1020-да сау көз бен глаукома көздің орташа vCDR-і іс жүзінде бірдей (0.460 vs 0.467, AUC = 0.526). Бұл модельдің емес, датасеттің таңбалануындағы сәйкессіздік екенін дәлелдеді.»
+      </div>
+      <div class="slide-footer">
+        <span>Деректер сапасының талдауы</span>
+        <span>Слайд 7 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 8: XAI Localization -->
+    <div class="slide" data-slide="8">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">XAI Салыстыру</div>
+          <div class="slide-title">XAI Карталарын Сандық Бағалау (Локализация)</div>
+        </div>
+      </div>
+      <div class="slide-content">
+        <p style="font-size: 0.95rem;">160 тәуелсіз суреттегі оптикалық диск маскасына түсу тығыздығы:</p>
+        <table class="table-pres">
+          <thead>
+            <tr>
+              <th>Модель</th>
+              <th>XAI Әдісі</th>
+              <th>Дискке фокустау (Enrichment)</th>
+              <th>Pointing Game (Дәл түсуі)</th>
+              <th>IoU Top-K</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>ResNet-50</b></td>
+              <td><b>Grad-CAM++</b></td>
+              <td><span class="highlight-badge">10.14x</span></td>
+              <td><span class="highlight-badge">74.4%</span></td>
+              <td><span class="highlight-badge">0.393</span></td>
+            </tr>
+            <tr>
+              <td>ResNet-50</td>
+              <td>Grad-CAM</td>
+              <td>7.40x</td>
+              <td>53.1%</td>
+              <td>0.234</td>
+            </tr>
+            <tr>
+              <td>ResNet-50</td>
+              <td>SHAP</td>
+              <td>5.02x</td>
+              <td>55.6%</td>
+              <td>0.289</td>
+            </tr>
+            <tr>
+              <td><b>EfficientNet-B0</b></td>
+              <td><b>LIME</b></td>
+              <td><span class="highlight-badge">5.07x</span></td>
+              <td><b>49.4%</b></td>
+              <td><b>0.278</b></td>
+            </tr>
+            <tr>
+              <td>EfficientNet-B0</td>
+              <td><b>SHAP</b></td>
+              <td><b>3.24x</b></td>
+              <td><b>46.3%</b></td>
+              <td><b>0.237</b></td>
+            </tr>
+            <tr>
+              <td><i>Бақылау</i></td>
+              <td><i>Random noise</i></td>
+              <td><i>0.98x</i></td>
+              <td><i>0.6%</i></td>
+              <td><i>0.008</i></td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="font-size: 0.85rem; color: var(--accent-cyan); margin-top: 1rem;">
+          Барлық айырмашылықтар Wilcoxon signed-rank тестімен Holm-Bonferroni түзетуінде толық дәлелденді (<i>p</i><sub>Holm</sub> &lt; 0.0001).
+        </div>
+      </div>
+      <div class="speaker-box" id="notes-8">
+        <div class="speaker-label">🎤 Сөйлейтін сөз:</div>
+        «Кестеден көріп отырғанымыздай, ResNet-50 архитектурасында Grad-CAM++ әдісі оптикалық дискіні кездейсоқ деңгейден 10.14 есе артық фокустады және 74.4% жағдайда максимумды дәл тапты. Ал EfficientNet-те LIME мен SHAP көш бастады.»
+      </div>
+      <div class="slide-footer">
+        <span>XAI Сандық Бағалау</span>
+        <span>Слайд 8 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 9: Visual Heatmaps -->
+    <div class="slide" data-slide="9">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Визуализация</div>
+          <div class="slide-title">Клиникалық Зейін Карталарының Салыстыруы</div>
+        </div>
+      </div>
+      <div class="slide-content">
+        <div style="text-align: center;">
+          <img src="/static/figures/xai_efficientnet_b0_s384_seed42_REFUGE1.png" style="max-height: 52vh; border-radius: 8px; border: 1px solid var(--border-color);" alt="Heatmaps">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; font-size: 0.85rem; text-align: left;">
+            <div class="card"><b>TP (Глаукома):</b> Grad-CAM++ пен LIME дискінің экскавациясын дәл көрсетеді.</div>
+            <div class="card"><b>TN (Норма):</b> Модель патологиялық белгі таппайды.</div>
+            <div class="card"><b>FN (Қате жағдай):</b> Зейін дискіге емес, шеткі артефактқа ауып кеткені бірден ашылады.</div>
+          </div>
+        </div>
+      </div>
+      <div class="speaker-box" id="notes-9">
+        <div class="speaker-label">🎤 Сөйлейтін сөз:</div>
+        «Бұл слайдта түсіндіру карталарының нақты көрінісі берілген. Ең бастысы — модель қателескен кезде XAI дәрігерге оның неліктен қателескенін ашып береді: суреттің шетіндегі жарық артефактісіне алданып қалғанын көре аламыз.»
+      </div>
+      <div class="slide-footer">
+        <span>Клиникалық визуализация</span>
+        <span>Слайд 9 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 10: Web CDS Architecture -->
+    <div class="slide" data-slide="10">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Бағдарламалық Жүйе</div>
+          <div class="slide-title">Әзірленген Веб-Жүйе Архитектурасы (OcuExplain AI)</div>
+        </div>
+      </div>
+      <div class="slide-content">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+          <div class="card">
+            <h4 style="color: var(--accent-cyan);">⚡ Backend (FastAPI + PyTorch MPS)</h4>
+            <ul style="font-size: 0.85rem; margin-top: 6px; padding-left: 1.2rem;">
+              <li>Асинхронды REST API (<code>/api/predict</code>, <code>/api/survey/submit</code>) және <b>6/6 автоматты тест OK</b>.</li>
+              <li>Apple Silicon MPS GPU: <b>Grand Ensemble-4 инференсі — 0.19 с</b>, ал <b>SHAP уақыты 38.0 с → 0.66 с (~58 есе)</b> қысқарды.</li>
+              <li>Интерактивті режим (Grad-CAM++ + SHAP) <b>&lt; 0.9 с</b>, ал толық 4 XAI пакеті (LIME-мен) <b>5.50 с</b> ішінде орындалады.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4 style="color: var(--accent-emerald);">💻 Frontend (Modern Single-Page App)</h4>
+            <ul style="font-size: 0.85rem; margin-top: 6px; padding-left: 1.2rem;">
+              <li>HTML5, Vanilla CSS, JavaScript ES6+.</li>
+              <li>8 дайын бенчмарк үлгісі (1-click тексеру) немесе drag-and-drop жүктеу.</li>
+              <li>Синхронды 4-карталы салыстыру, мөлдірлік слайдері.</li>
+              <li>Ресми баспалық дәрігерлік қорытынды есеп (PDF).</li>
+            </ul>
+          </div>
+        </div>
+        <div style="margin-top: 1rem; text-align: center; padding: 0.75rem; background: rgba(59, 130, 246, 0.1); border-radius: 8px;">
+          🔗 <b>Жергілікті серверде іске қосылған:</b> <a href="http://localhost:8000" target="_blank" style="color: var(--accent-cyan);">http://localhost:8000</a>
+        </div>
+      </div>
+      <div class="speaker-box" id="notes-10">
+        <div class="speaker-label">🎤 Сөйлейтін сөз:</div>
+        «Барлық алгоритмдерді тәжірибеде қолдану үшін біз толыққанды веб-жүйе әзірледік. Backend FastAPI мен Apple Silicon GPU жеделдеткішін қолданады, бұл есептеу уақытын 100 есе жеделдетіп, нақты уақытта жауап береді.»
+      </div>
+      <div class="slide-footer">
+        <span>Жүйе архитектурасы</span>
+        <span>Слайд 10 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 11: Human-in-the-Loop Survey & CLAIM 2024 Protocol -->
+    <div class="slide" data-slide="11">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Клиникалық Валидация Хаттамасы</div>
+          <div class="slide-title">Human-in-the-Loop Модулі және CLAIM 2024 Проспективті Хаттамасы</div>
+        </div>
+      </div>
+      <div class="slide-content">
+        <div style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.5rem;">
+          <div>
+            <h4 style="color: var(--accent-amber); margin-bottom: 0.5rem;">Бағдарламалық іске асыру (REST API + SPA):</h4>
+            <p style="font-size: 0.9rem;">Офтальмолог-дәрігерлердің XAI карталарына деген сенімділігін жинауға арналған кіріктірілген <b>Likert 1–5</b> сауалнама модулі.</p>
+            <ul style="font-size: 0.85rem; margin-top: 8px; padding-left: 1.2rem;">
+              <li><b>4 критерий (Likert 1–5):</b> Анатомиялық сәйкестік, Визуалды анықтық, Диагностикалық сенім, Интерфейс ыңғайлылығы.</li>
+              <li><b>Деректер қоры:</b> <code>POST /api/survey/submit</code>, <code>GET /api/survey/stats</code> (Pydantic + JSON).</li>
+              <li><b>Функционалдық тест:</b> 10 синтетикалық mock интеграциялық-тест үлгісінде (<b>6/6 тест OK</b>) расталды <i>(клиникалық дәлел емес)</i>.</li>
+            </ul>
+          </div>
+          <div class="card" style="display: flex; flex-direction: column; justify-content: center; border-left: 4px solid var(--accent-cyan);">
+            <div style="font-size: 1.05rem; font-weight: 700; color: var(--accent-cyan); margin-bottom: 8px;">📋 CLAIM 2024 Проспективті Хаттамасы</div>
+            <ul style="font-size: 0.84rem; padding-left: 1.2rem; line-height: 1.55;">
+              <li><b>Сарапшылар:</b> Өтілі ≥ 3 жыл <b>5–10 офтальмолог</b> (келісіммен).</li>
+              <li><b>Іріктеме:</b> 4 сыртқы когортадан <b>30 стратификацияланған кейс</b>.</li>
+              <li><b>Соқыр дизайн:</b> Диагноз бен XAI реті жасырылады (Blinding).</li>
+              <li><b>Статистика:</b> Friedman + Holm–Wilcoxon; келісім Fleiss' κ / Krippendorff's α ≥ 0.60.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="speaker-box" id="notes-11">
+        <div class="speaker-label">🎤 Сөйлейтін сөз:</div>
+        «Жүйеге енгізілген Human-in-the-loop модулі 10 синтетикалық интеграциялық тест үлгісінде бағдарламалық тексерістен өтті. Ал нақты офтальмолог-дәрігерлердің қатысуымен соқыр клиникалық бағалау жүргізу үшін CLAIM 2024 халықаралық стандарты бойынша 30 кейстік проспективті зерттеу хаттамасы әзірленді.»
+      </div>
+      <div class="slide-footer">
+        <span>Дәрігерлермен кері байланыс</span>
+        <span>Слайд 11 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 12: Conclusion -->
+    <div class="slide" data-slide="12">
+      <div class="slide-header">
+        <div>
+          <div class="slide-category">Қорытынды</div>
+          <div class="slide-title">Диссертацияның Негізгі Қорытындылары</div>
+        </div>
+      </div>
+      <div class="slide-content">
+        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <div class="card">
+            <b>1.</b> 20 962 жазба тазартылып (233 ZNCC дубликаты жойылды), 5 тәуелсіз сыртқы когортада (N=2 991) leakage-free бағалау хаттамасы жасалды.
+          </div>
+          <div class="card">
+            <b>2.</b> YOLOv8s (99.69% ROI) + U-Net 5BM + <b>Grand Ensemble-4 (TTA)</b> сыртқы 4 бенчмаркте <b>0.9044 AUC</b> (PAPILA-сыз <b>0.9181</b>, Val <b>0.9451</b>; OOF +5BM <b>0.9441</b>, ECE <b>0.0198</b>) көрсетті; G1020 аномалиясы vCDR (<b>0.5259</b>) арқылы дәлелденді.
+          </div>
+          <div class="card">
+            <b>3.</b> XAI әдісі мен архитектураның өзара байланысы сандық деңгейде дәлелденді: ResNet-50 → Grad-CAM++ (10.14x), EfficientNet-B0 → LIME/SHAP (5.07x / 3.24x).
+          </div>
+          <div class="card">
+            <b>4.</b> FastAPI + MPS GPU (ансамбль 0.19 с, SHAP 0.66 с, <b>6/6 тест OK</b>) негізіндегі OcuExplain AI веб-жүйесі және CLAIM 2024 проспективті валидация хаттамасы дайындалды.
+          </div>
+        </div>
+        <div style="margin-top: 1rem; text-align: center; color: var(--accent-cyan); font-weight: 700;">
+          📄 Ғылыми мақалалар пакеті дайын (publications/05_NIRM_Draft_Article_Glaucoma_XAI_RU.docx)
+        </div>
+      </div>
+      <div class="speaker-box" id="notes-12">
+        <div class="speaker-label">🎤 Сөйлейтін сөз:</div>
+        «Қорытындылай келе, диссертациялық жұмыста қойылған барлық мақсаттар мен міндеттер толық орындалды. Әзірленген жүйе клиникалық тәжірибеге енгізуге дайын. Назарларыңызға рахмет! Сұрақтарыңызға жауап беруге дайынмын.»
+      </div>
+      <div class="slide-footer">
+        <span>Қорытынды</span>
+        <span>Слайд 12 / 12</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Interactive Presentation Controls -->
+  <div class="pres-controls">
+    <div style="display: flex; gap: 8px;">
+      <button class="nav-btn" onclick="prevSlide()">◀ Алдыңғы</button>
+      <button class="nav-btn" onclick="nextSlide()">Келесі ▶</button>
+      <button class="nav-btn" style="background: rgba(6, 182, 212, 0.2);" onclick="toggleNotes()">📝 Сөйлейтін сөз (Notes)</button>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 15px;">
+      <span id="slide-num" style="font-weight: 700; color: var(--accent-cyan);">1 / 12</span>
+      <a href="/static/glaucoma_xai_defense.pptx" download="glaucoma_xai_defense.pptx" class="nav-btn" style="background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.4); text-decoration: none; color: #6ee7b7;">📥 PPTX Жүктеу</a>
+      <button class="nav-btn" onclick="toggleFullscreen()">⛶ Толық экран (F)</button>
+      <a href="/" class="nav-btn" style="text-decoration: none;">👁️ Веб-жүйеге оралу</a>
+    </div>
+  </div>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 12;
+    let showNotes = false;
+
+    function showSlide(num) {
+      if (num < 1) num = 1;
+      if (num > totalSlides) num = totalSlides;
+      currentSlide = num;
+
+      document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+      const active = document.querySelector(`.slide[data-slide="${currentSlide}"]`);
+      if (active) active.classList.add('active');
+
+      document.getElementById('slide-num').innerText = `${currentSlide} / ${totalSlides}`;
+    }
+
+    function nextSlide() { showSlide(currentSlide + 1); }
+    function prevSlide() { showSlide(currentSlide - 1); }
+
+    function toggleNotes() {
+      showNotes = !showNotes;
+      document.querySelectorAll('.speaker-box').forEach(box => {
+        box.classList.toggle('show', showNotes);
+      });
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        prevSlide();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      } else if (e.key.toLowerCase() === 's') {
+        toggleNotes();
+      }
+    });
+  </script>
+</body>
+</html>

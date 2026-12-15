@@ -1,0 +1,15 @@
+comparison,dataset,delta_auc,ci_lo,ci_hi,p_boot
+"Grand Ensemble-4 (TTA) - Full ResNet-50 (384, base)",external (w/o G1020),0.0473,0.0312,0.0633,0.0
+"Grand Ensemble-4 (TTA) - Full ResNet-50 (384, TTA)",external (w/o G1020),0.0279,0.0172,0.0391,0.0
+"Grand Ensemble-4 (TTA) - ROI ResNet-50 (224, TTA)",external (w/o G1020),0.0145,0.0037,0.0254,0.011
+"Grand Ensemble-4 (TTA) - ROI ConvNeXt-Tiny (224, TTA)",external (w/o G1020),0.0109,0.0026,0.0196,0.008
+"Grand Ensemble-4 (TTA) - ROI Swin-Tiny (224, TTA)",external (w/o G1020),0.0787,0.0639,0.0937,0.0
+Grand Ensemble-4 (TTA) - Ensemble-3 (TTA),external (w/o G1020),0.0007,-0.0045,0.0061,0.799
+Grand Ensemble-4 (TTA) - Grand Ensemble-4 + U-Net 5BM,external (w/o G1020),0.0052,0.0004,0.0101,0.038
+"Grand Ensemble-4 (TTA) - Full ResNet-50 (384, base)","external (w/o G1020, PAPILA)",0.0458,0.029,0.0618,0.0
+"Grand Ensemble-4 (TTA) - Full ResNet-50 (384, TTA)","external (w/o G1020, PAPILA)",0.0224,0.014,0.0313,0.0
+"Grand Ensemble-4 (TTA) - ROI ResNet-50 (224, TTA)","external (w/o G1020, PAPILA)",0.0179,0.0081,0.0286,0.0
+"Grand Ensemble-4 (TTA) - ROI ConvNeXt-Tiny (224, TTA)","external (w/o G1020, PAPILA)",0.012,0.0036,0.0207,0.004
+"Grand Ensemble-4 (TTA) - ROI Swin-Tiny (224, TTA)","external (w/o G1020, PAPILA)",0.0303,0.0178,0.0442,0.0
+Grand Ensemble-4 (TTA) - Ensemble-3 (TTA),"external (w/o G1020, PAPILA)",0.002,-0.0011,0.005,0.198
+Grand Ensemble-4 (TTA) - Grand Ensemble-4 + U-Net 5BM,"external (w/o G1020, PAPILA)",0.0044,0.0008,0.0081,0.019

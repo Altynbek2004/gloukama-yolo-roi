@@ -1,0 +1,58 @@
+[
+  {
+    "source": "REFUGE1",
+    "label": 0,
+    "label_name": "\u041d\u043e\u0440\u043c\u0430",
+    "filename": "REFUGE1_normal.png",
+    "name": "REFUGE1-train-43"
+  },
+  {
+    "source": "REFUGE1",
+    "label": 1,
+    "label_name": "\u0413\u043b\u0430\u0443\u043a\u043e\u043c\u0430",
+    "filename": "REFUGE1_glaucoma.png",
+    "name": "REFUGE1-train-3"
+  },
+  {
+    "source": "ORIGA",
+    "label": 0,
+    "label_name": "\u041d\u043e\u0440\u043c\u0430",
+    "filename": "ORIGA_normal.png",
+    "name": "ORIGA-3"
+  },
+  {
+    "source": "ORIGA",
+    "label": 1,
+    "label_name": "\u0413\u043b\u0430\u0443\u043a\u043e\u043c\u0430",
+    "filename": "ORIGA_glaucoma.png",
+    "name": "ORIGA-41"
+  },
+  {
+    "source": "PAPILA",
+    "label": 0,
+    "label_name": "\u041d\u043e\u0440\u043c\u0430",
+    "filename": "PAPILA_normal.png",
+    "name": "PAPILA-23"
+  },
+  {
+    "source": "PAPILA",
+    "label": 1,
+    "label_name": "\u0413\u043b\u0430\u0443\u043a\u043e\u043c\u0430",
+    "filename": "PAPILA_glaucoma.png",
+    "name": "PAPILA-8"
+  },
+  {
+    "source": "DRISHTI",
+    "label": 0,
+    "label_name": "\u041d\u043e\u0440\u043c\u0430",
+    "filename": "DRISHTI_normal.png",
+    "name": "DRISHTI-GS1-test-8"
+  },
+  {
+    "source": "DRISHTI",
+    "label": 1,
+    "label_name": "\u0413\u043b\u0430\u0443\u043a\u043e\u043c\u0430",
+    "filename": "DRISHTI_glaucoma.png",
+    "name": "DRISHTI-GS1-test-3"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "device": "mps",
+  "n_runs": 3,
+  "sample_image": "webapp/static/samples/REFUGE1_glaucoma.png",
+  "predict_grand_ensemble4_tta_sec": 0.186,
+  "xai_gradcampp_sec": 0.049,
+  "xai_gradcam_sec": 0.086,
+  "xai_lime_sec": 4.521,
+  "xai_shap_sec": 0.657,
+  "xai_all_4_methods_sec": 5.313,
+  "end_to_end_sec": 5.499
+}

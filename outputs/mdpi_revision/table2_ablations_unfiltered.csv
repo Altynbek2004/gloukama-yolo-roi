@@ -1,0 +1,9 @@
+model,config,epochs,train_time_min,size_mb,val_map_50,val_map_50_95,val_precision,val_recall,val_f1,val_thr
+yolov8n_640_scratch,"Scratch, 640x640",50,11.62,5.96,0.7929,0.5042,0.9407,0.75,0.8346,"iou=0.5,conf=0.25"
+yolov8n_416_pretrained,"COCO, 416x416",50,6.72,6.18,0.9172,0.634,0.9184,0.9122,0.9153,"iou=0.5,conf=0.25"
+yolov8n_640_pretrained,"COCO, 640x640",50,13.16,6.21,0.9163,0.6266,0.911,0.8986,0.9048,"iou=0.5,conf=0.25"
+yolov8n_960_pretrained,"COCO, 960x960",50,22.0,6.27,0.9172,0.6257,0.9103,0.8919,0.901,"iou=0.5,conf=0.25"
+yolov8s_640_pretrained,"COCO, 640x640",50,19.4,21.48,0.9254,0.6476,0.9257,0.9257,0.9257,"iou=0.5,conf=0.25"
+frcnn_frozen_t1_noaug,"COCO, 512x512, t=1, no aug",10,11.08,158.05,0.8501,0.4694,0.7576,0.8446,0.7987,"nms=0.5,score=0.7"
+frcnn_base_t3_noaug,"COCO, 512x512, t=3, no aug",10,13.13,158.05,0.9108,0.5974,0.8993,0.9054,0.9024,"nms=0.5,score=0.7"
+frcnn_aug_t3,"COCO, 512x512, t=3, flip+jitter",10,13.3,158.05,0.9263,0.6124,0.8947,0.9189,0.9067,"nms=0.5,score=0.7"

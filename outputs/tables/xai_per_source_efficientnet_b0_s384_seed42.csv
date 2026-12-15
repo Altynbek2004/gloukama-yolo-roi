@@ -1,0 +1,8 @@
+method,DRISHTI,ORIGA,PAPILA,REFUGE1
+gradcam,0.23,1.29,0.13,1.65
+gradcam_l2,1.05,1.97,0.26,2.23
+gradcampp,0.09,0.4,0.08,0.58
+gradcampp_l2,2.17,1.81,1.7,2.98
+lime,5.08,5.91,4.12,5.16
+random,0.96,0.98,1.01,0.98
+shap,1.63,5.5,1.72,4.12

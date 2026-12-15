@@ -1,0 +1,160 @@
+{
+  "frcnn": {
+    "best_run": "frcnn_aug_t3",
+    "score_thresh": 0.7,
+    "nms_thresh": 0.7,
+    "map_50": 0.9128,
+    "map_50_95": 0.5984,
+    "precision": 0.7258,
+    "recall": 0.9375,
+    "f1": 0.8182,
+    "per_class_map_50": {
+      "1": 1.0,
+      "2": 0.8256
+    },
+    "per_class_map_50_95": {
+      "1": 0.8219,
+      "2": 0.3749
+    },
+    "per_class_pr": {
+      "1": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 72,
+        "fp": 0,
+        "fn": 0
+      },
+      "2": {
+        "precision": 0.5526,
+        "recall": 0.875,
+        "tp": 63,
+        "fp": 51,
+        "fn": 9
+      }
+    },
+    "inference_ms_per_img": 99.66,
+    "train_time_min": 13.3,
+    "model_size_mb": 158.05,
+    "device": "mps"
+  },
+  "yolo": {
+    "best_run": "yolov8s_640_pretrained",
+    "conf_thresh": 0.25,
+    "iou_thresh": 0.5,
+    "map_50": 0.8932,
+    "map_50_95": 0.6396,
+    "precision": 0.9155,
+    "recall": 0.9028,
+    "f1": 0.9091,
+    "per_class_map_50": {
+      "1": 1.0,
+      "2": 0.7864
+    },
+    "per_class_map_50_95": {
+      "1": 0.873,
+      "2": 0.4062
+    },
+    "per_class_pr": {
+      "1": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 72,
+        "fp": 0,
+        "fn": 0
+      },
+      "2": {
+        "precision": 0.8286,
+        "recall": 0.8056,
+        "tp": 58,
+        "fp": 12,
+        "fn": 14
+      }
+    },
+    "inference_ms_per_img": 20.09,
+    "train_time_min": 19.4,
+    "model_size_mb": 21.48,
+    "device": "mps",
+    "native_test_map50": 0.9162,
+    "native_test_map50_95": 0.6469
+  },
+  "examples_6": [
+    {
+      "kind": "Success #1",
+      "name": "PAPILA-168",
+      "patient_id": "PAPILA-212",
+      "diagnosis": "Normal",
+      "cup_area_px2": 1295,
+      "frcnn_disc_iou": 0.912,
+      "frcnn_cup_iou": 0.91,
+      "frcnn_n_det": 2,
+      "yolo_disc_iou": 0.954,
+      "yolo_cup_iou": 0.94,
+      "yolo_n_det": 2
+    },
+    {
+      "kind": "Success #2",
+      "name": "PAPILA-66",
+      "patient_id": "PAPILA-92",
+      "diagnosis": "Suspect",
+      "cup_area_px2": 3752,
+      "frcnn_disc_iou": 0.97,
+      "frcnn_cup_iou": 0.92,
+      "frcnn_n_det": 2,
+      "yolo_disc_iou": 0.974,
+      "yolo_cup_iou": 0.838,
+      "yolo_n_det": 2
+    },
+    {
+      "kind": "Success #3",
+      "name": "PAPILA-120",
+      "patient_id": "PAPILA-160",
+      "diagnosis": "Normal",
+      "cup_area_px2": 1886,
+      "frcnn_disc_iou": 0.934,
+      "frcnn_cup_iou": 0.881,
+      "frcnn_n_det": 2,
+      "yolo_disc_iou": 0.965,
+      "yolo_cup_iou": 0.861,
+      "yolo_n_det": 2
+    },
+    {
+      "kind": "Error #1",
+      "name": "PAPILA-233",
+      "patient_id": "PAPILA-282",
+      "diagnosis": "Normal",
+      "cup_area_px2": 110,
+      "frcnn_disc_iou": 0.835,
+      "frcnn_cup_iou": 0.0,
+      "frcnn_n_det": 1,
+      "yolo_disc_iou": 0.887,
+      "yolo_cup_iou": 0.0,
+      "yolo_n_det": 1
+    },
+    {
+      "kind": "Error #2",
+      "name": "PAPILA-340",
+      "patient_id": "PAPILA-134",
+      "diagnosis": "Normal",
+      "cup_area_px2": 110,
+      "frcnn_disc_iou": 0.902,
+      "frcnn_cup_iou": 0.0,
+      "frcnn_n_det": 1,
+      "yolo_disc_iou": 0.927,
+      "yolo_cup_iou": 0.0,
+      "yolo_n_det": 1
+    },
+    {
+      "kind": "Error #3",
+      "name": "PAPILA-167",
+      "patient_id": "PAPILA-211",
+      "diagnosis": "Normal",
+      "cup_area_px2": 437,
+      "frcnn_disc_iou": 0.951,
+      "frcnn_cup_iou": 0.533,
+      "frcnn_n_det": 3,
+      "yolo_disc_iou": 0.955,
+      "yolo_cup_iou": 0.0,
+      "yolo_n_det": 1
+    }
+  ]
+}

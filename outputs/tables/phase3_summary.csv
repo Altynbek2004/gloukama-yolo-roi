@@ -1,0 +1,5 @@
+model,val (internal),REFUGE1,ORIGA,PAPILA,DRISHTI,G1020,external excl. G1020
+EfficientNet-B0 @384 (3 seeds),0.927 ± 0.006,0.892 ± 0.003,0.793 ± 0.012,0.792 ± 0.017,0.856 ± 0.013,0.466 ± 0.010,0.854 ± 0.006
+ResNet50 @384 (1 seed),0.928,0.906,0.798,0.783,0.872,0.478,0.857
+EfficientNet-B0 @224 (1 seed),0.904,0.842,0.693,0.754,0.805,0.476,0.792
+EfficientNet-B0 @384 + Graham (1 seed),0.937,0.883,0.801,0.701,0.850,0.486,0.835

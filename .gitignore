@@ -1,0 +1,38 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.idea/
+.DS_Store
+/data/
+/external/
+*.pt
+*.pth
+*.npy
+*.npz
+/outputs/*.csv
+!/outputs/roi_boxes_eyepacs.csv
+!/outputs/yolo_vcdr_val_ext.csv
+/outputs/runs/*/*.pt
+/outputs/mdpi_revision/runs_3seed/
+/runs/
+/detection/dataset/images/
+/detection/dataset/labels/
+/detection/runs/
+/segmentation/dataset/
+/segmentation/runs/
+/Computer Vision/dataset/
+/Computer Vision/runs/
+/Computer Vision/Lab8/runs/
+/GAN/Lab6/
+!/outputs/splits*.csv
+!/outputs/runs/*/preds*.csv
+!/outputs/runs/*/eval*.csv
+!/outputs/runs/*/history.json
+!/outputs/unet_biomarkers_val_ext.csv
+!/outputs/mdpi_revision/
+!/detection/dataset/splits.csv
+!/weights/yolov8s_640_pretrained_best.pt
+!/weights/SHA256SUMS.txt
+webapp/survey_responses.json
+

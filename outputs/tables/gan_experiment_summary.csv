@@ -1,0 +1,3 @@
+Experiment,Train Normal,Train Glaucoma (Real),Synthetic Glaucoma,Glaucoma Recall,Glaucoma F1,Specificity,AUC
+Baseline (Without GAN),1500,592,0,0.6216,0.377,0.754,0.7566
+Proposed (With DCGAN Augmentation),1500,592,500,0.6284,0.3916,0.7679,0.7528
